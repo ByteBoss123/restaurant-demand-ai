@@ -1,0 +1,13 @@
+data/
+artifacts/
+mlruns/
+.venv/
+__pycache__/
+.pytest_cache/
+*.env
+.env*
+*.original
+*.parquet
+*.csv
+assistant/eval_set.jsonl
+assistant/eval_results.json

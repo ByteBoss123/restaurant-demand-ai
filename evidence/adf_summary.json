@@ -1,0 +1,29 @@
+{
+  "source": "User-provided Azure CLI activity-run and pipeline-run output, 2026-12-11; aggregate transcription, not a new API query.",
+  "pipeline": "pl_ingest_recruit",
+  "runs_ms": [
+    63488,
+    55436,
+    56260
+  ],
+  "run_status": "Succeeded for all three listed runs",
+  "copy_rows": [
+    {
+      "source": "visits",
+      "read": 252108,
+      "copied": 252108
+    },
+    {
+      "source": "reservations",
+      "read": 92378,
+      "copied": 92378
+    },
+    {
+      "source": "stores",
+      "read": 829,
+      "copied": 829
+    }
+  ],
+  "total_rows_copied": 345315,
+  "daily_trigger": "Stopped"
+}

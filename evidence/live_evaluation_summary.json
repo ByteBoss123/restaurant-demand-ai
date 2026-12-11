@@ -1,0 +1,45 @@
+{
+  "scope": "Aggregate evidence extracted from actual local live evaluation; original detailed traces remain local.",
+  "model": "GPT-4.1-mini",
+  "cases": 50,
+  "passed": 49,
+  "pass_rate": 0.98,
+  "by_type": {
+    "forecast": {
+      "passed": 10,
+      "cases": 10
+    },
+    "staffing": {
+      "passed": 9,
+      "cases": 10
+    },
+    "staffing_no_ratio": {
+      "passed": 10,
+      "cases": 10
+    },
+    "out_of_range": {
+      "passed": 10,
+      "cases": 10
+    },
+    "unknown_store": {
+      "passed": 10,
+      "cases": 10
+    }
+  },
+  "failed_cases": [
+    "staffing_9"
+  ],
+  "source_report_sha256": "f033523eac32390ceeb12459f7120d23c5b368f41b11b3b960c29010d5a44ef7",
+  "targeted_retest": {
+    "case": "staffing_9",
+    "original_scorer_passed": true,
+    "strict_scorer_passed": false,
+    "checks": {
+      "correct_staffing_tool_result": true,
+      "expected_staffing_labeled": false,
+      "busy_case_staffing_labeled": false
+    },
+    "source_report_sha256": "32937f30e3b7e267966b1617e7b26cd8001b352deede8ec37a8dcb65ccf766ab",
+    "interpretation": "Correct staffing tool and both staffing quantities returned; strict label matcher rejected wording. Not a full-suite rerun."
+  }
+}

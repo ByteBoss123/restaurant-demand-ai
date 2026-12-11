@@ -1,0 +1,29 @@
+{
+  "scope": "Local data and saved forecast export recomputation; deterministic assistant stand-in; API via ASGI. No model retraining or Azure deployment.",
+  "forecast_metrics": {
+    "test_rows": 28031,
+    "test_stores": 826,
+    "test_start": "2017-03-15",
+    "test_end": "2017-04-22",
+    "forecast_rows": 32331,
+    "forecast_stores": 829,
+    "forecast_days": 39,
+    "forecast_start": "2017-04-23",
+    "forecast_end": "2017-05-31",
+    "rmsle": 0.520644171059542,
+    "baseline_rmsle": 0.5505611737477943,
+    "relative_rmsle_reduction_pct": 5.4339107286844435,
+    "interval_coverage_pct": 78.81631051336021
+  },
+  "assistant_summary": {
+    "overall_pass_rate": 1.0,
+    "by_type": {
+      "forecast": 1.0,
+      "staffing": 1.0,
+      "staffing_no_ratio": 1.0,
+      "out_of_range": 1.0,
+      "unknown_store": 1.0
+    },
+    "cases": 50
+  }
+}

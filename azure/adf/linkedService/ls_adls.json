@@ -1,0 +1,12 @@
+{
+  "name": "ls_adls",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://<storage-account>.dfs.core.windows.net/"
+    },
+    "annotations": [
+      "managed identity, no keys"
+    ]
+  }
+}

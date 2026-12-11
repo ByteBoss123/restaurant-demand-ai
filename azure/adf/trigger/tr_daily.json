@@ -1,0 +1,22 @@
+{
+  "name": "tr_daily",
+  "properties": {
+    "type": "ScheduleTrigger",
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Day",
+        "interval": 1,
+        "startTime": "2026-12-10T06:00:00Z",
+        "timeZone": "UTC"
+      }
+    },
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_ingest_recruit",
+          "type": "PipelineReference"
+        }
+      }
+    ]
+  }
+}

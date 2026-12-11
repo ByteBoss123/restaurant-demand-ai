@@ -1,0 +1,183 @@
+{
+  "name": "pl_ingest_recruit",
+  "properties": {
+    "description": "Copies the Recruit restaurant CSVs from landing to raw as dated Parquet, failing the run if a file is missing or short.",
+    "parameters": {
+      "files": {
+        "type": "array",
+        "defaultValue": [
+          {
+            "name": "air_visit_data",
+            "minRows": 250000
+          },
+          {
+            "name": "air_reserve",
+            "minRows": 90000
+          },
+          {
+            "name": "air_store_info",
+            "minRows": 800
+          }
+        ]
+      }
+    },
+    "activities": [
+      {
+        "name": "ForEachFile",
+        "type": "ForEach",
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.files",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "CheckFileExists",
+              "type": "GetMetadata",
+              "typeProperties": {
+                "dataset": {
+                  "referenceName": "ds_landing_csv",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "fileName": {
+                      "value": "@concat(item().name,'.csv')",
+                      "type": "Expression"
+                    }
+                  }
+                },
+                "fieldList": [
+                  "exists",
+                  "size"
+                ]
+              }
+            },
+            {
+              "name": "IfFileMissing",
+              "type": "IfCondition",
+              "dependsOn": [
+                {
+                  "activity": "CheckFileExists",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "expression": {
+                  "value": "@not(activity('CheckFileExists').output.exists)",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "FailMissing",
+                    "type": "Fail",
+                    "typeProperties": {
+                      "message": {
+                        "value": "@concat('Missing landing file: ',item().name,'.csv')",
+                        "type": "Expression"
+                      },
+                      "errorCode": "404"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": "CopyToRaw",
+              "type": "Copy",
+              "dependsOn": [
+                {
+                  "activity": "IfFileMissing",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_landing_csv",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "fileName": {
+                      "value": "@concat(item().name,'.csv')",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ds_raw_parquet",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "table": {
+                      "value": "@item().name",
+                      "type": "Expression"
+                    },
+                    "runDate": {
+                      "value": "@formatDateTime(utcNow(),'yyyy-MM-dd')",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "typeProperties": {
+                "source": {
+                  "type": "DelimitedTextSource",
+                  "storeSettings": {
+                    "type": "AzureBlobFSReadSettings"
+                  }
+                },
+                "sink": {
+                  "type": "ParquetSink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  }
+                },
+                "enableStaging": false
+              }
+            },
+            {
+              "name": "IfTooFewRows",
+              "type": "IfCondition",
+              "dependsOn": [
+                {
+                  "activity": "CopyToRaw",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "expression": {
+                  "value": "@less(activity('CopyToRaw').output.rowsCopied, item().minRows)",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "FailShort",
+                    "type": "Fail",
+                    "typeProperties": {
+                      "message": {
+                        "value": "@concat(item().name,': copied ',string(activity('CopyToRaw').output.rowsCopied),' rows, expected at least ',string(item().minRows))",
+                        "type": "Expression"
+                      },
+                      "errorCode": "422"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
