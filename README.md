@@ -1,6 +1,6 @@
 # Restaurant Demand Forecasting & AI Operations Assistant
 
-Portfolio project using the historical Recruit Restaurant Visitor Forecasting dataset, Azure Data Factory, ADLS Gen2, LightGBM, MLflow, FastAPI and a Microsoft Foundry-hosted GPT-4.1-mini model. Independent portfolio demonstration, not a Little Caesars production system.
+Portfolio project using the historical Recruit Restaurant Visitor Forecasting dataset, Azure Data Factory, ADLS Gen2, LightGBM, MLflow, FastAPI and a Microsoft Foundry-hosted GPT-4.1-mini model. Independent portfolio demonstration, not a production system.
 
 ## Results
 
